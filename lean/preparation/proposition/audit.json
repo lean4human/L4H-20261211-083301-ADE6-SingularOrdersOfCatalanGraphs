@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At coefficient index zero, both constructions give the constant term one. The denominator is positive at every index.",
+      "clause": "catalan-series",
+      "conclusion": "The Lean series has the coefficients of the series on page three and the first coordinate of the Catalan generating pair on page five.",
+      "definitions": "The Catalan coefficient is the central binomial coefficient divided by the index plus one. Catalan integrality makes Lean natural division exact before the cast to the integers.",
+      "dependencies": "Lean uses PowerSeries.mk and Nat.choose from Mathlib. The source defines the series on page three and identifies the Catalan pair on page five.",
+      "hypotheses": "The series is fixed by the Catalan formula in the source. The clause introduces no additional condition on the graph order or the coefficients.",
+      "nonvacuity": "The series is concretely specified at every index by the binomial coefficients, so the definition supplies an actual series for all positive orders.",
+      "quantifiers": "The coefficient rule is defined at every natural series index, with the summation beginning at zero.",
+      "scope_and_credit": "These are the original Catalan coefficients, used by Cheon, Jung, Kitaev and Mojallal to specify the graph in their classification conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first lower triangular entry is from the constant Catalan coefficient. With one vertex both strict-order branches are absent and the diagonal is the only entry.",
+      "clause": "adjacency",
+      "conclusion": "The source coefficient degree becomes the row index minus one, and the source exponent becomes the column index. Lean mirrors the lower branch and sets the diagonal to zero.",
+      "definitions": "Definition Two dot Two supplies a symmetric zero-diagonal binary matrix. Equation Two with the Catalan pair gives the lower coefficient; the upper coefficient is its transpose.",
+      "dependencies": "The definition uses the fixed Catalan series, its product by the formal variable, integer remainders and finite indices. It follows Definition Two dot Two and Equations Two and Twenty-Seven.",
+      "hypotheses": "Lean encodes label r by its zero-based index r minus one. On the strict lower triangle the row index is at least one, so subtraction never truncates a negative number.",
+      "nonvacuity": "The residue modulo positive two is defined and selects a unique integer representative for every coefficient. The rule therefore gives one actual adjacency matrix at each positive order.",
+      "quantifiers": "For every positive order, entries range over all pairs of vertices. The coefficient rule is applied directly on strict lower triangular pairs.",
+      "scope_and_credit": "The source authors fix this labelled Catalan family. A free Bell-type generator, arbitrary binary matrix or additional graph class would change the original scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The one-vertex graph is included and its adjacency matrix is zero. Order zero lies outside the positive-order graph convention used for this statement.",
+      "clause": "positive-order",
+      "conclusion": "Lean introduces the positive-order implication before the matrix and tests the full biconditional at each allowed order.",
+      "definitions": "The graph order is the number of vertices. The paper labels the vertices from one to the order, represented by Fin n in Lean.",
+      "dependencies": "The positive order is the source graph-order convention in Section Two. The concluding conjecture in Section Eight adds no lower cutoff on graph orders.",
+      "hypotheses": "Positivity is the only order restriction. The number six appears only as part of the right-hand classification and is not a domain restriction.",
+      "nonvacuity": "The positivity hypothesis holds at order one and for arbitrarily large orders. The projection to an adjacency matrix is defined independently of singularity.",
+      "quantifiers": "Every natural graph order at least one is quantified. There is no upper bound, and no quantifier over the generating series.",
+      "scope_and_credit": "The scope is the authors’ arXiv first-version statement. The order-one boundary remains in the target for either proof direction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order one the determinant of the single zero entry is zero. At order two the two symmetric off-diagonal entries are one and the determinant is negative one.",
+      "clause": "integer-determinant",
+      "conclusion": "Matrix.det of the integer adjacency matrix equalling zero expresses exactly the vanishing condition used in Conjecture Eight dot Eleven.",
+      "definitions": "The graph determinant is the usual determinant of its adjacency matrix. Integer entries make vanishing independent of whether the determinant is evaluated over the integers or the reals.",
+      "dependencies": "This clause uses the adjacency entries and the ordinary determinant. Section Two subsection Four identifies the graph determinant with the adjacency determinant.",
+      "hypotheses": "Only the coefficient residues used to form adjacency entries are reduced modulo two. The determinant is calculated directly in the integer ring.",
+      "nonvacuity": "There are both singular and nonsingular instances in the positive-order domain, already at the first two orders.",
+      "quantifiers": "The adjacency determinant is taken at every positive graph order. Each matrix includes exactly all vertices of that fixed-order graph.",
+      "scope_and_credit": "The source uses integer-valued adjacency and standard graph singularity. Its use of binary matrices is an entry convention and does not change the determinant ring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order one the determinant is zero and neither branch holds, so the conjecture as stated fails in the determinant-to-classification direction. The even branch starts exactly at six.",
+      "clause": "singular-order-classification",
+      "conclusion": "The Lean equivalence retains both directions and all eight exceptions in their original numerical order. It asserts singularity precisely for the orders specified by the disjunction.",
+      "definitions": "The left side tests vanishing of the integer adjacency determinant. The right side is the disjunction of even orders from six onward and the eight odd orders listed in Remark Eight dot Ten.",
+      "dependencies": "The even-order result is Theorem Eight dot Nine. Remark Eight dot Ten supplies the eight orders through reported Sage calculations. The full biconditional is Conjecture Eight dot Eleven.",
+      "hypotheses": "There are no extra premises. The lower bound of six and the parity test belong to the first branch, and the eight exceptional orders form a separate membership test.",
+      "nonvacuity": "Both branches describe admissible positive orders. The order-one counterexample confirms that the necessity assertion is a genuine test of the source formulation.",
+      "quantifiers": "The biconditional applies to the adjacency determinant of the uniquely specified Catalan graph at each positive order.",
+      "scope_and_credit": "Credit for the classification goes to Cheon, Jung, Kitaev and Mojallal. The source separates its stated even-order theorem and computation from the conjecture that the list is exhaustive.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c28d6fd5cbf508844568746fc9637fa7bcda353de60db7833acf3e249c583955",
+  "repository": "lean4human/L4H-20261211-083301-ADE6-SingularOrdersOfCatalanGraphs",
+  "reviewer_operation": "site-review-PbrWbPl6C8n8jzZ7VOYDyaeBAtbZk1QIwTkFM33uXLs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The same frozen statement accounts for the Catalan generating series, all positive graph orders, the full symmetric zero-diagonal adjacency, the integer determinant and both directions of the classification. The even branch starts at six and all eight odd exceptions from the preceding remark are present. Order one remains in scope and directly falsifies the stated necessity. The original authors, their even-order theorem and their reported finite calculation are identified by distinct roles.",
+  "source_digest": "8ddc4a156a238de7fde382b7f2512c01b631c55086d1a43cb74ad6219f8a2e98",
+  "target_id": "proposition"
+}

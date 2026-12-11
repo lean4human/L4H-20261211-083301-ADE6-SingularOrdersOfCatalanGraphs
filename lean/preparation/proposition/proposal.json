@@ -1,0 +1,102 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let the Catalan series be\n\\[\nC(z)=\\sum_{k\\ge 0}\\frac{1}{k+1}\\binom{2k}{k}z^k\\in\\mathbb Z[[z]].\n\\]",
+      "id": "catalan-series",
+      "lean_fragment": "let catalanSeries : PowerSeries ℤ :=\n    PowerSeries.mk (fun k : ℕ => ((Nat.choose (2 * k) k / (k + 1) : ℕ) : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Catalan graph \\(CG_n\\) has vertices \\(1,\\dots,n\\). Its adjacency matrix \\(A_n\\) has zero diagonal. For \\(1\\le j<i\\le n\\), the entries \\((A_n)_{ij}=(A_n)_{ji}\\) are the unique element of \\(\\{0,1\\}\\) congruent to \\([z^{i-2}]\\,C(z)(zC(z))^{j-1}\\) modulo \\(2\\). Here \\([z^m]\\) denotes coefficient extraction.",
+      "id": "adjacency",
+      "lean_fragment": "let catalanAdjacency : Matrix (Fin n) (Fin n) ℤ := fun i j =>\n      if j.val < i.val then\n        PowerSeries.coeff (i.val - 1) (catalanSeries * (PowerSeries.X * catalanSeries) ^ j.val) % 2\n      else if i.val < j.val then\n        PowerSeries.coeff (j.val - 1) (catalanSeries * (PowerSeries.X * catalanSeries) ^ i.val) % 2\n      else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The order ranges over all positive integers, including \\(n=1\\).",
+      "id": "positive-order",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Take the determinant of \\(A_n\\) over the integers. The reduction modulo \\(2\\) is applied when forming the entries.",
+      "id": "integer-determinant",
+      "lean_fragment": "let catalanAdjacency : Matrix (Fin n) (Fin n) ℤ := fun i j =>\n      if j.val < i.val then\n        PowerSeries.coeff (i.val - 1) (catalanSeries * (PowerSeries.X * catalanSeries) ^ j.val) % 2\n      else if i.val < j.val then\n        PowerSeries.coeff (j.val - 1) (catalanSeries * (PowerSeries.X * catalanSeries) ^ i.val) % 2\n      else 0\n    Matrix.det catalanAdjacency = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The authors conjecture that for every positive integer \\(n\\),\n\\[\n\\det A_n=0\n\\quad\\Longleftrightarrow\\quad\n(n\\ge 6\\ \\text{and}\\ n\\ \\text{is even})\\ \\text{or}\\ n\\in\\{11,13,15,23,33,51,61,63\\}.\n\\]",
+      "id": "singular-order-classification",
+      "lean_fragment": "Matrix.det catalanAdjacency = 0 ↔\n      (6 ≤ n ∧ n % 2 = 0) ∨ n ∈ ({11, 13, 15, 23, 33, 51, 61, 63} : Finset ℕ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ed96d2d6f184c570ad88cd45ce63a734848a7128",
+  "reading": {
+    "en": {
+      "contribution": "This entry records the complete classification conjecture in both directions, with the generating series, the binary adjacency convention, and the full positive order domain.",
+      "credit": "Gi-Sang Cheon, Ji-Hwan Jung, Sergey Kitaev and Seyed Ahmad Mojallal stated the conjecture. They gave the even-order theorem and reported computations for the listed odd orders in the same paper.",
+      "motivation": "For Catalan graphs, the conjecture asks whether the order alone singles out the exact orders with singular adjacency matrices. A single order criterion links the known even-order family and the observed odd exceptions.",
+      "statement": "Let the Catalan series be\n\\[\nC(z)=\\sum_{k\\ge 0}\\frac{1}{k+1}\\binom{2k}{k}z^k\\in\\mathbb Z[[z]].\n\\]\nThe Catalan graph \\(CG_n\\) has vertices \\(1,\\dots,n\\). Its adjacency matrix \\(A_n\\) has zero diagonal. For \\(1\\le j<i\\le n\\), the entries \\((A_n)_{ij}=(A_n)_{ji}\\) are the unique element of \\(\\{0,1\\}\\) congruent to \\([z^{i-2}]\\,C(z)(zC(z))^{j-1}\\) modulo \\(2\\). Here \\([z^m]\\) denotes coefficient extraction.\n\nThe authors conjecture that for every positive integer \\(n\\),\n\\[\n\\det A_n=0\n\\quad\\Longleftrightarrow\\quad\n(n\\ge 6\\ \\text{and}\\ n\\ \\text{is even})\\ \\text{or}\\ n\\in\\{11,13,15,23,33,51,61,63\\}.\n\\]",
+      "title": "Singular orders of Catalan graphs"
+    },
+    "zh": {
+      "contribution": "本条目把原猜想完整表述为双向分类，保留 Catalan 生成级数、二元邻接矩阵的构造和所有正整数阶数。",
+      "credit": "Gi-Sang Cheon、Ji-Hwan Jung、Sergey Kitaev 和 Seyed Ahmad Mojallal 在论文中提出这条猜想。四位作者给出了偶数阶的定理，并报告了所列奇数阶的计算结果。",
+      "motivation": "Catalan 图由阶数确定。这条猜想试图完整刻画邻接矩阵奇异的阶数，把已有定理覆盖的偶数阶与计算发现的奇数阶放在同一个判据中。",
+      "statement": "设 Catalan 形式幂级数为\n\\[\nC(z)=\\sum_{k\\ge 0}\\frac{1}{k+1}\\binom{2k}{k}z^k\\in\\mathbb Z[[z]].\n\\]\nCatalan 图 \\(CG_n\\) 的顶点为 \\(1,\\dots,n\\)，其邻接矩阵 \\(A_n\\) 的对角元均为零。对 \\(1\\le j<i\\le n\\)，令 \\((A_n)_{ij}=(A_n)_{ji}\\) 为 \\(\\{0,1\\}\\) 中与 \\([z^{i-2}]\\,C(z)(zC(z))^{j-1}\\) 模 \\(2\\) 同余的唯一元素。这里 \\([z^m]\\) 表示取系数。\n\n原作者猜想，对每个正整数 \\(n\\)，\n\\[\n\\det A_n=0\n\\quad\\Longleftrightarrow\\quad\n(n\\ge 6\\ \\text{且}\\ n\\ \\text{为偶数})\\ \\text{或}\\ n\\in\\{11,13,15,23,33,51,61,63\\}.\n\\]",
+      "title": "Catalan 图的奇异阶数"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-083301-ADE6-SingularOrdersOfCatalanGraphs",
+  "review_scope": {
+    "boundary_cases": "Order zero is outside the positive graph domain. At order one the only entry is the zero diagonal and the determinant vanishes, but the stated order criterion is false.",
+    "correspondence": {
+      "conclusion": "Vanishing of the integer adjacency determinant is equivalent to the disjunction of even orders at least six and membership in the eight specified odd orders.",
+      "correspondence": "Lean shifts the source vertex labels by one and uses remainders in the integers for the binary entries. The fixed generating pair, determinant and both branches of the equivalence retain the source meaning.",
+      "definitions": "The vertex and adjacency conventions come from Section Two and Equation Two. The source Catalan generating pair gives the integer formal series multiplied by powers of the variable times that series.",
+      "hypotheses": "The order is any positive integer in the graph convention. The conjecture neither limits the order to a finite interval nor selects only even orders or orders of at least six as inputs.",
+      "reviewer": "site-review-PbrWbPl6C8n8jzZ7VOYDyaeBAtbZk1QIwTkFM33uXLs",
+      "scope": "The classification was independently asked by the four source authors. Their inertia question and the other same-paper conjectures address different invariants or domains.",
+      "source_statement": "Conjecture Eight dot Eleven on printed and PDF page thirty-two classifies exactly which Catalan graph orders have zero adjacency determinant, using the exceptional set in the preceding remark."
+    },
+    "dependencies": "The manuscript records the source Catalan series, adjacency formula and classification. The target depends only on Mathlib and does not assume any source theorem or finite computation.",
+    "domains": "The order and coefficient degrees use natural numbers. The adjacency and determinant use integers. Finite matrix indices represent one through the order after relabelling.",
+    "nonvacuity": "Every positive natural order gives a defined graph and determinant. In particular orders one and two give different determinant vanishing outcomes without additional hypotheses.",
+    "preparer": "site-publication-ed96d2d6f184c570ad88cd45ce63a734848a7128",
+    "reviewer": "site-review-PbrWbPl6C8n8jzZ7VOYDyaeBAtbZk1QIwTkFM33uXLs",
+    "source_sha256": "8ddc4a156a238de7fde382b7f2512c01b631c55086d1a43cb74ad6219f8a2e98",
+    "target_digest": "ac7ccd229c8f97d096df2330efee1a7fb162ecd380f67d01394e8c805e102483"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Gi-Sang Cheon",
+      "Ji-Hwan Jung",
+      "Sergey Kitaev",
+      "Seyed Ahmad Mojallal"
+    ],
+    "locator": "Section Eight, Conjecture Eight dot Eleven, page thirty-two",
+    "path": "README.md",
+    "prior_credit": "Cheon, Jung, Kitaev and Mojallal proposed the classification. Their Theorem Eight dot Nine establishes singularity at all even orders from six onward. Their Remark Eight dot Ten reports computations for the eight listed odd orders.",
+    "revision": "ed96d2d6f184c570ad88cd45ce63a734848a7128",
+    "sha256": "8ddc4a156a238de7fde382b7f2512c01b631c55086d1a43cb74ad6219f8a2e98"
+  },
+  "source_digest": "8ddc4a156a238de7fde382b7f2512c01b631c55086d1a43cb74ad6219f8a2e98",
+  "sources": {
+    "README.md": {
+      "sha256": "8ddc4a156a238de7fde382b7f2512c01b631c55086d1a43cb74ad6219f8a2e98"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let catalanSeries : PowerSeries ℤ :=\n    PowerSeries.mk (fun k : ℕ => ((Nat.choose (2 * k) k / (k + 1) : ℕ) : ℤ))\n  ∀ n : ℕ, 1 ≤ n →\n    let catalanAdjacency : Matrix (Fin n) (Fin n) ℤ := fun i j =>\n      if j.val < i.val then\n        PowerSeries.coeff (i.val - 1) (catalanSeries * (PowerSeries.X * catalanSeries) ^ j.val) % 2\n      else if i.val < j.val then\n        PowerSeries.coeff (j.val - 1) (catalanSeries * (PowerSeries.X * catalanSeries) ^ i.val) % 2\n      else 0\n    Matrix.det catalanAdjacency = 0 ↔\n      (6 ≤ n ∧ n % 2 = 0) ∨ n ∈ ({11, 13, 15, 23, 33, 51, 61, 63} : Finset ℕ)\n",
+    "state": "preparing",
+    "target_digest": "ac7ccd229c8f97d096df2330efee1a7fb162ecd380f67d01394e8c805e102483"
+  },
+  "target_id": "proposition"
+}
