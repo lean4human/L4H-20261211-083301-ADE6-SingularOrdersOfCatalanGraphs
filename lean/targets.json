@@ -24,6 +24,30 @@
           "value": "这条猜想试图仅凭图的阶数，判定 Catalan 图的邻接矩阵何时奇异。"
         }
       },
+      "review": {
+        "boundary_cases": "Order zero is outside the positive graph domain. At order one the only entry is the zero diagonal and the determinant vanishes, but the stated order criterion is false.",
+        "correspondence": {
+          "conclusion": "Vanishing of the integer adjacency determinant is equivalent to the disjunction of even orders at least six and membership in the eight specified odd orders.",
+          "correspondence": "Lean shifts the source vertex labels by one and uses remainders in the integers for the binary entries. The fixed generating pair, determinant and both branches of the equivalence retain the source meaning.",
+          "definitions": "The vertex and adjacency conventions come from Section Two and Equation Two. The source Catalan generating pair gives the integer formal series multiplied by powers of the variable times that series.",
+          "hypotheses": "The order is any positive integer in the graph convention. The conjecture neither limits the order to a finite interval nor selects only even orders or orders of at least six as inputs.",
+          "reviewer": "site-review-PbrWbPl6C8n8jzZ7VOYDyaeBAtbZk1QIwTkFM33uXLs",
+          "scope": "The classification was independently asked by the four source authors. Their inertia question and the other same-paper conjectures address different invariants or domains.",
+          "source_statement": "Conjecture Eight dot Eleven on printed and PDF page thirty-two classifies exactly which Catalan graph orders have zero adjacency determinant, using the exceptional set in the preceding remark."
+        },
+        "dependencies": "The manuscript records the source Catalan series, adjacency formula and classification. The target depends only on Mathlib and does not assume any source theorem or finite computation.",
+        "domains": "The order and coefficient degrees use natural numbers. The adjacency and determinant use integers. Finite matrix indices represent one through the order after relabelling.",
+        "evidence": {
+          "audit_sha256": "a2d8f83d43604f2c15ddf47e2f61ad6cbce45020da956c20bb0b52ea9f8138db",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c28d6fd5cbf508844568746fc9637fa7bcda353de60db7833acf3e249c583955"
+        },
+        "nonvacuity": "Every positive natural order gives a defined graph and determinant. In particular orders one and two give different determinant vanishing outcomes without additional hypotheses.",
+        "preparer": "site-publication-ed96d2d6f184c570ad88cd45ce63a734848a7128",
+        "reviewer": "site-review-PbrWbPl6C8n8jzZ7VOYDyaeBAtbZk1QIwTkFM33uXLs",
+        "source_sha256": "8ddc4a156a238de7fde382b7f2512c01b631c55086d1a43cb74ad6219f8a2e98",
+        "target_digest": "ac7ccd229c8f97d096df2330efee1a7fb162ecd380f67d01394e8c805e102483"
+      },
       "source": {
         "authors": [
           "Gi-Sang Cheon",
@@ -37,7 +61,7 @@
         "revision": "ed96d2d6f184c570ad88cd45ce63a734848a7128",
         "sha256": "8ddc4a156a238de7fde382b7f2512c01b631c55086d1a43cb74ad6219f8a2e98"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ac7ccd229c8f97d096df2330efee1a7fb162ecd380f67d01394e8c805e102483"
     }
   }
