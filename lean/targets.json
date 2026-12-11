@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-083301-ADE6-SingularOrdersOfCatalanGraphs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let the Catalan series be\n\\[\nC(z)=\\sum_{k\\ge 0}\\frac{1}{k+1}\\binom{2k}{k}z^k\\in\\mathbb Z[[z]].\n\\]\nThe Catalan graph \\(CG_n\\) has vertices \\(1,\\dots,n\\). Its adjacency matrix \\(A_n\\) has zero diagonal. For \\(1\\le j<i\\le n\\), the entries \\((A_n)_{ij}=(A_n)_{ji}\\) are the unique element of \\(\\{0,1\\}\\) congruent to \\([z^{i-2}]\\,C(z)(zC(z))^{j-1}\\) modulo \\(2\\). Here \\([z^m]\\) denotes coefficient extraction.\n\nThe authors conjecture that for every positive integer \\(n\\),\n\\[\n\\det A_n=0\n\\quad\\Longleftrightarrow\\quad\n(n\\ge 6\\ \\text{and}\\ n\\ \\text{is even})\\ \\text{or}\\ n\\in\\{11,13,15,23,33,51,61,63\\}.\n\\]",
+          "title": "Singular orders of Catalan graphs",
+          "value": "The conjecture gives an exact criterion in terms of graph order for when a Catalan graph has a singular adjacency matrix."
+        },
+        "zh": {
+          "statement": "设 Catalan 形式幂级数为\n\\[\nC(z)=\\sum_{k\\ge 0}\\frac{1}{k+1}\\binom{2k}{k}z^k\\in\\mathbb Z[[z]].\n\\]\nCatalan 图 \\(CG_n\\) 的顶点为 \\(1,\\dots,n\\)，其邻接矩阵 \\(A_n\\) 的对角元均为零。对 \\(1\\le j<i\\le n\\)，令 \\((A_n)_{ij}=(A_n)_{ji}\\) 为 \\(\\{0,1\\}\\) 中与 \\([z^{i-2}]\\,C(z)(zC(z))^{j-1}\\) 模 \\(2\\) 同余的唯一元素。这里 \\([z^m]\\) 表示取系数。\n\n原作者猜想，对每个正整数 \\(n\\)，\n\\[\n\\det A_n=0\n\\quad\\Longleftrightarrow\\quad\n(n\\ge 6\\ \\text{且}\\ n\\ \\text{为偶数})\\ \\text{或}\\ n\\in\\{11,13,15,23,33,51,61,63\\}.\n\\]",
+          "title": "Catalan 图的奇异阶数",
+          "value": "这条猜想试图仅凭图的阶数，判定 Catalan 图的邻接矩阵何时奇异。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Gi-Sang Cheon",
+          "Ji-Hwan Jung",
+          "Sergey Kitaev",
+          "Seyed Ahmad Mojallal"
+        ],
+        "locator": "Section Eight, Conjecture Eight dot Eleven, page thirty-two",
+        "path": "README.md",
+        "prior_credit": "Cheon, Jung, Kitaev and Mojallal proposed the classification. Their Theorem Eight dot Nine establishes singularity at all even orders from six onward. Their Remark Eight dot Ten reports computations for the eight listed odd orders.",
+        "revision": "ed96d2d6f184c570ad88cd45ce63a734848a7128",
+        "sha256": "8ddc4a156a238de7fde382b7f2512c01b631c55086d1a43cb74ad6219f8a2e98"
+      },
+      "state": "preparing",
+      "target_digest": "ac7ccd229c8f97d096df2330efee1a7fb162ecd380f67d01394e8c805e102483"
+    }
+  }
 }
